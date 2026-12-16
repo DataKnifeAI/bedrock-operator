@@ -38,10 +38,10 @@ const (
 	DefaultMaxPlayers      = int32(10)
 	DefaultPersistenceSize = "8Gi"
 	DefaultGraceSeconds    = int64(60)
-	DefaultUpdateInterval = "6h"
+	DefaultUpdateInterval  = "6h"
 	// DefaultTransport is nethernet — BDS ≥1.26.60 rejects raknet for player joins.
-	DefaultTransport     = TransportNetherNet
-	DefaultUdpPortStart  = int32(19140)
+	DefaultTransport    = TransportNetherNet
+	DefaultUdpPortStart = int32(19140)
 
 	VersionModeLatest   = "LATEST"
 	VersionModePreview  = "PREVIEW"
