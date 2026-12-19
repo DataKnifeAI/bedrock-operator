@@ -69,6 +69,10 @@ var _ = Describe("Manager", Ordered, func() {
 		cmd = exec.Command("make", "deploy", fmt.Sprintf("IMG=%s", projectImage))
 		_, err = utils.Run(cmd)
 		Expect(err).NotTo(HaveOccurred(), "Failed to deploy the controller-manager")
+
+		By("using the Kind-loaded manager image (skip Harbor pull)")
+		err = utils.UseKindLoadedManagerImage(namespace, "bedrock-operator-controller-manager")
+		Expect(err).NotTo(HaveOccurred(), "Failed to pin Kind-loaded manager image")
 	})
 
 	// After all tests have been executed, clean up by undeploying the controller, uninstalling CRDs,
