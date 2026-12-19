@@ -165,6 +165,18 @@ func IsCertManagerCRDsInstalled() bool {
 	return false
 }
 
+
+// UseKindLoadedManagerImage stops kubelet from pulling Harbor. Kind already
+// has the image from LoadImageToKindClusterWithName; production manager.yaml
+// keeps imagePullPolicy Always and harbor-registry-secret.
+func UseKindLoadedManagerImage(namespace, deployName string) error {
+	patch := `[{"op":"replace","path":"/spec/template/spec/containers/0/imagePullPolicy","value":"Never"},{"op":"remove","path":"/spec/template/spec/imagePullSecrets"}]`
+	cmd := exec.Command("kubectl", "-n", namespace, "patch", "deployment", deployName,
+		"--type=json", "-p", patch)
+	_, err := Run(cmd)
+	return err
+}
+
 // LoadImageToKindClusterWithName loads a local docker image to the kind cluster
 func LoadImageToKindClusterWithName(name string) error {
 	cluster := "kind"
